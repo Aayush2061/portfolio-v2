@@ -1,77 +1,58 @@
-'use client';
-import { useState, useEffect } from 'react';
+"use client";
 
-const links = ['about', 'skills', 'projects', 'journey', 'contact'];
+import { useState } from "react";
+
+const navigation = [
+  { href: "#work", label: "Work" },
+  { href: "#experience", label: "Experience" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Get in touch" },
+] as const;
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState('');
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 50,
-        padding: '0 2rem',
-        height: '60px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
-        background: scrolled ? 'rgba(10,10,10,0.92)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(12px)' : 'none',
-        transition: 'all 0.3s ease',
-      }}
-    >
-      <a
-        href="#top"
-        style={{
-          fontFamily: 'Syne, sans-serif',
-          fontWeight: 800,
-          fontSize: '1rem',
-          letterSpacing: '0.05em',
-          color: 'var(--text)',
-          textDecoration: 'none',
-        }}
-      >
-        AB<span style={{ color: 'var(--accent)' }}>.</span>
-      </a>
-
-      <ul style={{ display: 'flex', gap: '2rem', listStyle: 'none' }}>
-        {links.map((link) => (
-          <li key={link}>
+    <header className="header" id="top">
+      <div className="wrap nav">
+        <a className="wordmark" href="#top">
+          <span className="logo">
+            ab<span>.</span>
+          </span>
+          <span className="brand-label">
+            Aayush
+            <br />
+            Bhandari
+          </span>
+        </a>
+        <button
+          className="menu-btn"
+          type="button"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="links"
+          onClick={() => setOpen((prev) => !prev)}
+        >
+          <span />
+          <span />
+        </button>
+        <nav
+          id="links"
+          className={open ? "open" : undefined}
+          aria-label="Main navigation"
+        >
+          {navigation.map(({ href, label }) => (
             <a
-              href={`#${link}`}
-              onClick={() => setActive(link)}
-              style={{
-                fontFamily: 'DM Mono, monospace',
-                fontSize: '0.75rem',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: active === link ? 'var(--accent)' : 'var(--text-muted)',
-                textDecoration: 'none',
-                transition: 'color 0.2s',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text)')}
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.color =
-                  active === link ? 'var(--accent)' : 'var(--text-muted)')
-              }
+              key={href}
+              href={href}
+              className={href === "#contact" ? "nav-contact" : undefined}
+              onClick={() => setOpen(false)}
             >
-              {link}
+              {label}
             </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 }

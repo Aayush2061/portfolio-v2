@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Aayush Bhandari — Full Stack & AI Developer",
+  title: "Aayush Bhandari — Full-stack & AI Engineer",
   description:
-    "Computer Engineering student at IOE, Tribhuvan University. Building full-stack and AI-powered applications. Open to internships and junior engineering roles.",
+    "Aayush Bhandari, full-stack developer and computer engineering student in Nepal. Explore shipped products, AI systems, and backend engineering projects.",
 };
 
 export default function RootLayout({
